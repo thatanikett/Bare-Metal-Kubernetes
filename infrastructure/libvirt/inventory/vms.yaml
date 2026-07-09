@@ -1,0 +1,35 @@
+# VM inventory
+#
+# This file is the single source of truth for
+# all virtual machines in the cluster.
+#
+# It will be used by the provisioning scripts.
+
+vms:
+  jumpbox:
+    hostname: jumpbox
+    role: admin
+    memory: 1024
+    vcpus: 2
+    disk: 10G
+
+  control-0:
+    hostname: control-0
+    role: control-plane
+    memory: 2048
+    vcpus: 2
+    disk: 20G
+
+  worker-0:
+    hostname: worker-0
+    role: worker
+    memory: 2048
+    vcpus: 2
+    disk: 20G
+
+  worker-1:
+    hostname: worker-1
+    role: worker
+    memory: 2048
+    vcpus: 2
+    disk: 20G
