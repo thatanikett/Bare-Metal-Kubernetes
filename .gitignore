@@ -1,82 +1,65 @@
-# ==========================
 # Operating System
-# ==========================
 .DS_Store
 Thumbs.db
 
-# ==========================
 # Editors
-# ==========================
 .vscode/
 .idea/
 
-# ==========================
 # Logs
-# ==========================
 *.log
 logs/
 
-# ==========================
-# Generated cloud-init files
-# ==========================
-infrastructure/libvirt/cloud-init/generated/
+#cluster keys
+ssh/
 
-# ==========================
+# Generated cloud-init files
+infrastructure/libvirt/cloud-init/generated/
 # VM disks
-# ==========================
 *.qcow2
 *.raw
 *.img
 
-# ==========================
 # Cloud-init ISOs
-# ==========================
 *.iso
 
-# ==========================
 # libvirt runtime files
-# ==========================
 *.pid
 *.sock
 
-# ==========================
 # Certificates & Private Keys
-# ==========================
 *.key
 *.pem
 *.csr
 *.p12
 
-# Keep example certificates
-!*.example
 
-# ==========================
-# Kubernetes secrets
-# ==========================
-secrets/
-kubeconfig
-
-# ==========================
-# Terraform
-# ==========================
-.terraform/
-*.tfstate
-*.tfstate.*
-terraform.tfvars
-
-# ==========================
-# Ansible
-# ==========================
-*.retry
-
-# ==========================
 # Python
-# ==========================
 __pycache__/
 *.pyc
 
-# ==========================
 # Shell temporary files
-# ==========================
 *.swp
 *.swo
+
+# Generated Kubernetes artifacts
+kubernetes/certificates/generated/
+kubernetes/configs/generated/
+
+# Generated cloud-init
+infrastructure/libvirt/cloud-init/generated/
+
+# Downloaded binaries
+kubernetes/binaries/
+
+# Private keys
+*.key
+*.csr
+*.crt
+*.pem
+
+# kubeconfigs
+*.kubeconfig
+
+# Encryption config
+encryption-config.yaml

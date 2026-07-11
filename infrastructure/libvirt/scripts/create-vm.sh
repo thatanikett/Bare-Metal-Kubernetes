@@ -40,7 +40,7 @@ LIBVIRT_STORAGE="/var/lib/libvirt/images/kthw"
 
 NETWORK="kthw"
 
-SSH_KEY="$HOME/.ssh/id_ed25519.pub"
+PUBLIC_KEY="$ROOT/../ssh/cluster.pub"
 
 ########################################
 # Logging helpers
@@ -77,11 +77,11 @@ done
 
 VM="$1"
 
-LOG_DIR="$ROOT/logs/$VM"
-
-mkdir -p "$LOG_DIR"
-
-LOG_FILE="$LOG_DIR/init.log"
+# LOG_DIR="$ROOT/logs/$VM"
+#
+# mkdir -p "$LOG_DIR"
+#
+# LOG_FILE="$LOG_DIR/init.log"
 
 ########################################
 # Validate VM exists
@@ -118,7 +118,7 @@ SEED_ISO="$LIBVIRT_STORAGE/${VM}-seed.iso"
 [[ -f "$BASE_IMAGE" ]] ||
   error "Base image not found."
 
-[[ -f "$SSH_KEY" ]] ||
+[[ -f "$PUBLIC_KEY" ]] ||
   error "SSH public key not found."
 
 if virsh dominfo "$VM" &>/dev/null; then
@@ -181,22 +181,3 @@ sudo virt-install \
   --noautoconsole
 
 info "VM '$VM' created successfully."
-
-### FOR IP
-
-# info "Waiting for VM to obtain an IP address..."
-#
-# while true; do
-#     IP=$(virsh domifaddr "$VM" --source lease 2>/dev/null \
-#         | awk '/ipv4/ {print $4}' \
-#         | cut -d/ -f1)
-#
-#     if [[ -n "$IP" ]]; then
-#         break
-#     fi
-#
-#     sleep 2
-# done
-#
-# echo
-# info "IP Address : $IP"

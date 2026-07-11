@@ -1,0 +1,23 @@
+cluster:
+  name: bare-metal-kubernetes
+  domain: kubernetes.local
+
+network:
+  podCIDR: 10.244.0.0/16
+  serviceCIDR: 10.32.0.0/24
+
+controlPlane:
+  endpoint: api.kubernetes.local
+
+nodes:
+  - hostname: control-0
+    ip: 10.200.0.114
+    role: control-plane
+
+  - hostname: worker-0
+    ip: 10.200.0.100
+    role: worker
+
+  - hostname: worker-1
+    ip: 10.200.0.182
+    role: worker

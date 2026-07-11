@@ -33,15 +33,15 @@ GENERATED="$ROOT/cloud-init/generated"
 
 VM="$1"
 
-LOG_DIR="$ROOT/logs/$VM"
-
-mkdir -p "$LOG_DIR"
-
-LOG_FILE="$LOG_DIR/destroy.log"
-
-exec > >(tee "$LOG_FILE") 2>&1
-
-echo "[INFO] Destroying $VM..."
+# LOG_DIR="$ROOT/logs/$VM"
+#
+# mkdir -p "$LOG_DIR"
+#
+# LOG_FILE="$LOG_DIR/destroy.log"
+#
+# exec > >(tee "$LOG_FILE") 2>&1
+#
+# echo "[INFO] Destroying $VM..."
 
 ############################################
 # Stop the VM if it is running

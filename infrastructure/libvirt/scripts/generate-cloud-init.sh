@@ -24,7 +24,7 @@ TEMPLATES="$ROOT/cloud-init/templates"
 
 GENERATED="$ROOT/cloud-init/generated"
 
-SSH_KEY="$HOME/.ssh/id_ed25519.pub"
+PUBLIC_KEY="$ROOT/../ssh/cluster.pub"
 
 LIBVIRT_STORAGE="/var/lib/libvirt/images/kthw"
 
@@ -76,10 +76,10 @@ HOSTNAME=$(yq -r ".vms.\"${VM}\".hostname" "$INVENTORY")
 # Read SSH public key
 ########################################
 
-[[ -f "$SSH_KEY" ]] ||
+[[ -f "$PUBLIC_KEY" ]] ||
   error "SSH public key not found."
 
-SSH_PUBLIC_KEY=$(<"$SSH_KEY")
+PUBLIC_KEY=$(<"$PUBLIC_KEY")
 
 ########################################
 # Create destination
@@ -97,7 +97,7 @@ info "Generating user-data..."
 
 sed \
   -e "s|__HOSTNAME__|$HOSTNAME|g" \
-  -e "s|__SSH_KEY__|$SSH_PUBLIC_KEY|g" \
+  -e "s|__CLUSTER_PUBLIC_KEY__|$PUBLIC_KEY|g" \
   "$TEMPLATES/user-data.tpl" \
   >"$VM_DIR/user-data"
 
