@@ -1,23 +1,42 @@
+############################################################
+# Cluster Information
+############################################################
+
 cluster:
   name: bare-metal-kubernetes
   domain: kubernetes.local
 
-network:
-  podCIDR: 10.244.0.0/16
-  serviceCIDR: 10.32.0.0/24
+############################################################
+# Kubernetes Networking
+############################################################
 
-controlPlane:
+network:
+  serviceCIDR: 10.32.0.0/24
+  podCIDR: 10.244.0.0/16
+
+############################################################
+# API Server
+############################################################
+
+apiServer:
   endpoint: api.kubernetes.local
+  port: 6443
+
+############################################################
+# Kubernetes Nodes
+############################################################
 
 nodes:
   - hostname: control-0
-    ip: 10.200.0.114
     role: control-plane
+    ip: 10.200.0.156
 
   - hostname: worker-0
-    ip: 10.200.0.100
     role: worker
+    ip: 10.200.0.181
+    podCIDR: 10.244.1.0/24
 
   - hostname: worker-1
-    ip: 10.200.0.182
     role: worker
+    ip: 10.200.0.185
+    podCIDR: 10.244.2.0/24

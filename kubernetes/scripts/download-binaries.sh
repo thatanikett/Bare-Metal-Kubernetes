@@ -33,27 +33,27 @@ CNI_DIR="${BIN_DIR}/cni"
 ############################################################
 
 mkdir -p \
-    "${ARCHIVES}" \
-    "${CLIENT_DIR}" \
-    "${CONTROLLER_DIR}" \
-    "${WORKER_DIR}" \
-    "${CNI_DIR}"
+  "${ARCHIVES}" \
+  "${CLIENT_DIR}" \
+  "${CONTROLLER_DIR}" \
+  "${WORKER_DIR}" \
+  "${CNI_DIR}"
 
 ############################################################
 # Read versions
 ############################################################
 
-K8S_VERSION=$(yq '.kubernetes' "${VERSIONS}")
+K8S_VERSION=$(yq -r '.kubernetes' "${VERSIONS}")
 
-ETCD_VERSION=$(yq '.etcd' "${VERSIONS}")
+ETCD_VERSION=$(yq -r '.etcd' "${VERSIONS}")
 
-CONTAINERD_VERSION=$(yq '.containerd' "${VERSIONS}")
+CONTAINERD_VERSION=$(yq -r '.containerd' "${VERSIONS}")
 
-CRICTL_VERSION=$(yq '.crictl' "${VERSIONS}")
+CRICTL_VERSION=$(yq -r '.crictl' "${VERSIONS}")
 
-CNI_VERSION=$(yq '.cni' "${VERSIONS}")
+CNI_VERSION=$(yq -r '.cni' "${VERSIONS}")
 
-RUNC_VERSION=$(yq '.runc' "${VERSIONS}")
+RUNC_VERSION=$(yq -r '.runc' "${VERSIONS}")
 
 ############################################################
 # Detect architecture
@@ -63,23 +63,23 @@ case "$(dpkg --print-architecture)" in
 
 amd64)
 
-ARCH="amd64"
+  ARCH="amd64"
 
-;;
+  ;;
 
 arm64)
 
-ARCH="arm64"
+  ARCH="arm64"
 
-;;
+  ;;
 
 *)
 
-echo "Unsupported architecture."
+  echo "Unsupported architecture."
 
-exit 1
+  exit 1
 
-;;
+  ;;
 
 esac
 
@@ -99,26 +99,25 @@ echo
 
 download() {
 
-URL="$1"
+  URL="$1"
 
-OUTPUT="$2"
+  OUTPUT="$2"
 
-if [[ -f "$OUTPUT" ]]
-then
+  if [[ -f "$OUTPUT" ]]; then
 
     echo "[SKIP] $(basename "$OUTPUT")"
 
-else
+  else
 
     echo "[GET ] $(basename "$OUTPUT")"
 
     wget \
-        --https-only \
-        --show-progress \
-        -O "$OUTPUT" \
-        "$URL"
+      --https-only \
+      --show-progress \
+      -O "$OUTPUT" \
+      "$URL"
 
-fi
+  fi
 
 }
 
@@ -129,34 +128,34 @@ fi
 BASE="https://dl.k8s.io/release/v${K8S_VERSION}/bin/linux/${ARCH}"
 
 download \
-"${BASE}/kubectl" \
-"${CLIENT_DIR}/kubectl"
+  "${BASE}/kubectl" \
+  "${CLIENT_DIR}/kubectl"
 
 chmod +x "${CLIENT_DIR}/kubectl"
 
 download \
-"${BASE}/kube-apiserver" \
-"${CONTROLLER_DIR}/kube-apiserver"
+  "${BASE}/kube-apiserver" \
+  "${CONTROLLER_DIR}/kube-apiserver"
 
 download \
-"${BASE}/kube-controller-manager" \
-"${CONTROLLER_DIR}/kube-controller-manager"
+  "${BASE}/kube-controller-manager" \
+  "${CONTROLLER_DIR}/kube-controller-manager"
 
 download \
-"${BASE}/kube-scheduler" \
-"${CONTROLLER_DIR}/kube-scheduler"
+  "${BASE}/kube-scheduler" \
+  "${CONTROLLER_DIR}/kube-scheduler"
 
 download \
-"${BASE}/kubelet" \
-"${WORKER_DIR}/kubelet"
+  "${BASE}/kubelet" \
+  "${WORKER_DIR}/kubelet"
 
 download \
-"${BASE}/kube-proxy" \
-"${WORKER_DIR}/kube-proxy"
+  "${BASE}/kube-proxy" \
+  "${WORKER_DIR}/kube-proxy"
 
 chmod +x \
-"${CONTROLLER_DIR}"/* \
-"${WORKER_DIR}"/*
+  "${CONTROLLER_DIR}"/* \
+  "${WORKER_DIR}"/*
 
 ############################################################
 # etcd
@@ -165,24 +164,24 @@ chmod +x \
 ETCD_ARCHIVE="${ARCHIVES}/etcd-v${ETCD_VERSION}-linux-${ARCH}.tar.gz"
 
 download \
-"https://github.com/etcd-io/etcd/releases/download/v${ETCD_VERSION}/etcd-v${ETCD_VERSION}-linux-${ARCH}.tar.gz" \
-"${ETCD_ARCHIVE}"
+  "https://github.com/etcd-io/etcd/releases/download/v${ETCD_VERSION}/etcd-v${ETCD_VERSION}-linux-${ARCH}.tar.gz" \
+  "${ETCD_ARCHIVE}"
 
 tar -xf \
-"${ETCD_ARCHIVE}" \
--C "${ARCHIVES}"
+  "${ETCD_ARCHIVE}" \
+  -C "${ARCHIVES}"
 
 cp \
-"${ARCHIVES}/etcd-v${ETCD_VERSION}-linux-${ARCH}/etcd" \
-"${CONTROLLER_DIR}/"
+  "${ARCHIVES}/etcd-v${ETCD_VERSION}-linux-${ARCH}/etcd" \
+  "${CONTROLLER_DIR}/"
 
 cp \
-"${ARCHIVES}/etcd-v${ETCD_VERSION}-linux-${ARCH}/etcdctl" \
-"${CLIENT_DIR}/"
+  "${ARCHIVES}/etcd-v${ETCD_VERSION}-linux-${ARCH}/etcdctl" \
+  "${CLIENT_DIR}/"
 
 chmod +x \
-"${CONTROLLER_DIR}/etcd" \
-"${CLIENT_DIR}/etcdctl"
+  "${CONTROLLER_DIR}/etcd" \
+  "${CLIENT_DIR}/etcdctl"
 
 ############################################################
 # containerd
@@ -191,13 +190,13 @@ chmod +x \
 CONTAINERD_ARCHIVE="${ARCHIVES}/containerd-${CONTAINERD_VERSION}-linux-${ARCH}.tar.gz"
 
 download \
-"https://github.com/containerd/containerd/releases/download/v${CONTAINERD_VERSION}/containerd-${CONTAINERD_VERSION}-linux-${ARCH}.tar.gz" \
-"${CONTAINERD_ARCHIVE}"
+  "https://github.com/containerd/containerd/releases/download/v${CONTAINERD_VERSION}/containerd-${CONTAINERD_VERSION}-linux-${ARCH}.tar.gz" \
+  "${CONTAINERD_ARCHIVE}"
 
 tar -xf \
-"${CONTAINERD_ARCHIVE}" \
--C "${WORKER_DIR}" \
---strip-components=1
+  "${CONTAINERD_ARCHIVE}" \
+  -C "${WORKER_DIR}" \
+  --strip-components=1
 
 ############################################################
 # crictl
@@ -206,12 +205,12 @@ tar -xf \
 CRICTL_ARCHIVE="${ARCHIVES}/crictl-v${CRICTL_VERSION}-linux-${ARCH}.tar.gz"
 
 download \
-"https://github.com/kubernetes-sigs/cri-tools/releases/download/v${CRICTL_VERSION}/crictl-v${CRICTL_VERSION}-linux-${ARCH}.tar.gz" \
-"${CRICTL_ARCHIVE}"
+  "https://github.com/kubernetes-sigs/cri-tools/releases/download/v${CRICTL_VERSION}/crictl-v${CRICTL_VERSION}-linux-${ARCH}.tar.gz" \
+  "${CRICTL_ARCHIVE}"
 
 tar -xf \
-"${CRICTL_ARCHIVE}" \
--C "${WORKER_DIR}"
+  "${CRICTL_ARCHIVE}" \
+  -C "${WORKER_DIR}"
 
 ############################################################
 # CNI plugins
@@ -220,12 +219,12 @@ tar -xf \
 CNI_ARCHIVE="${ARCHIVES}/cni-plugins-linux-${ARCH}-v${CNI_VERSION}.tgz"
 
 download \
-"https://github.com/containernetworking/plugins/releases/download/v${CNI_VERSION}/cni-plugins-linux-${ARCH}-v${CNI_VERSION}.tgz" \
-"${CNI_ARCHIVE}"
+  "https://github.com/containernetworking/plugins/releases/download/v${CNI_VERSION}/cni-plugins-linux-${ARCH}-v${CNI_VERSION}.tgz" \
+  "${CNI_ARCHIVE}"
 
 tar -xf \
-"${CNI_ARCHIVE}" \
--C "${CNI_DIR}"
+  "${CNI_ARCHIVE}" \
+  -C "${CNI_DIR}"
 
 chmod +x "${CNI_DIR}"/*
 
@@ -234,8 +233,8 @@ chmod +x "${CNI_DIR}"/*
 ############################################################
 
 download \
-"https://github.com/opencontainers/runc/releases/download/v${RUNC_VERSION}/runc.${ARCH}" \
-"${WORKER_DIR}/runc"
+  "https://github.com/opencontainers/runc/releases/download/v${RUNC_VERSION}/runc.${ARCH}" \
+  "${WORKER_DIR}/runc"
 
 chmod +x "${WORKER_DIR}/runc"
 

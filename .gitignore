@@ -45,6 +45,7 @@ __pycache__/
 # Generated Kubernetes artifacts
 kubernetes/certificates/generated/
 kubernetes/configs/generated/
+generated
 
 # Generated cloud-init
 infrastructure/libvirt/cloud-init/generated/
@@ -61,5 +62,7 @@ kubernetes/binaries/
 # kubeconfigs
 *.kubeconfig
 
-# Encryption config
-encryption-config.yaml
+Virtualization
+.markdownlint.json
+Articles
+

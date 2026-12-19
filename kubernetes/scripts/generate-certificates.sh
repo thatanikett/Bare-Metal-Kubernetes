@@ -104,6 +104,12 @@ for CERT in "${STATIC_CERTS[@]}"; do
     -section "${CERT}" \
     -out "${CERT}.csr"
 
+  EXTENSION="${CERT}_req_extensions"
+
+  if [[ "$CERT" == "admin" || "$CERT" == "service-accounts" ]]; then
+    EXTENSION="default_req_extensions"
+  fi
+
   openssl x509 \
     -req \
     -days 3650 \
@@ -111,7 +117,7 @@ for CERT in "${STATIC_CERTS[@]}"; do
     -CA ca.crt \
     -CAkey ca.key \
     -CAcreateserial \
-    -extensions "${CERT}_req_extensions" \
+    -extensions "$EXTENSION" \
     -extfile ca.conf \
     -in "${CERT}.csr" \
     -out "${CERT}.crt"
