@@ -26,17 +26,17 @@ mkdir -p "$OUTPUT"
 # Read inventory
 ############################################################
 
-DOMAIN=$(yq '.cluster.domain' "$INVENTORY")
+DOMAIN=$(yq -r '.cluster.domain' "$INVENTORY")
 
-SERVICE_CLUSTER_IP=$(yq '.network.serviceCIDR' "$INVENTORY" | cut -d/ -f1)
+SERVICE_CLUSTER_IP=$(yq -r '.network.serviceCIDR' "$INVENTORY" | cut -d/ -f1 | awk -F. '{print $1"."$2"."$3".1"}')
 
-CONTROL_PLANE_IP=$(yq '.nodes[] | select(.role=="control-plane") | .ip' "$INVENTORY")
+CONTROL_PLANE_IP=$(yq -r '.nodes[] | select(.role=="control-plane") | .ip' "$INVENTORY")
 
-CONTROL_PLANE_HOSTNAME=$(yq '.nodes[] | select(.role=="control-plane") | .hostname' "$INVENTORY")
+CONTROL_PLANE_HOSTNAME=$(yq -r '.nodes[] | select(.role=="control-plane") | .hostname' "$INVENTORY")
 
 CONTROL_PLANE_FQDN="${CONTROL_PLANE_HOSTNAME}.${DOMAIN}"
 
-API_ENDPOINT=$(yq '.apiServer.endpoint' "$INVENTORY")
+API_ENDPOINT=$(yq -r '.apiServer.endpoint' "$INVENTORY")
 
 ############################################################
 # Generate OpenSSL config
@@ -131,7 +131,7 @@ done
 echo
 echo "Generating worker certificates..."
 
-WORKERS=$(yq '.nodes[] | select(.role=="worker") | .hostname' "$INVENTORY")
+WORKERS=$(yq -r '.nodes[] | select(.role=="worker") | .hostname' "$INVENTORY")
 
 for WORKER in $WORKERS; do
 

@@ -59,15 +59,15 @@ RUNC_VERSION=$(yq -r '.runc' "${VERSIONS}")
 # Detect architecture
 ############################################################
 
-case "$(dpkg --print-architecture)" in
+case "$(uname -m)" in
 
-amd64)
+x86_64 | amd64)
 
   ARCH="amd64"
 
   ;;
 
-arm64)
+aarch64 | arm64)
 
   ARCH="arm64"
 

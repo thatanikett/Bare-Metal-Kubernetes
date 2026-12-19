@@ -16,6 +16,7 @@ If you use different infrastructure, update the following values before bootstra
 
 - `--advertise-address`
 - `--service-account-issuer`
+- `--service-cluster-ip-range`
 - `--etcd-servers` (if using multiple etcd members)
 
 ## kube-controller-manager.service

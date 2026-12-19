@@ -26,8 +26,9 @@ mkdir -p "$OUTPUT_DIR"
 # Read inventory
 ############################################################
 
-API_SERVER=$(yq '.apiServer.endpoint' "$INVENTORY")
-API_PORT=$(yq '.apiServer.port' "$INVENTORY")
+CLUSTER_NAME=$(yq -r '.cluster.name' "$INVENTORY")
+API_SERVER=$(yq -r '.apiServer.endpoint' "$INVENTORY")
+API_PORT=$(yq -r '.apiServer.port' "$INVENTORY")
 
 SERVER="https://${API_SERVER}:${API_PORT}"
 
@@ -35,13 +36,13 @@ SERVER="https://${API_SERVER}:${API_PORT}"
 # Worker kubeconfigs
 ############################################################
 
-WORKERS=$(yq '.nodes[] | select(.role=="worker") | .hostname' "$INVENTORY")
+WORKERS=$(yq -r '.nodes[] | select(.role=="worker") | .hostname' "$INVENTORY")
 
 for WORKER in $WORKERS; do
 
   echo "Generating ${WORKER}.kubeconfig"
 
-  kubectl config set-cluster bare-metal-kubernetes \
+  kubectl config set-cluster "${CLUSTER_NAME}" \
     --certificate-authority="${CERT_DIR}/ca.crt" \
     --embed-certs=true \
     --server="${SERVER}" \
@@ -54,7 +55,7 @@ for WORKER in $WORKERS; do
     --kubeconfig="${OUTPUT_DIR}/${WORKER}.kubeconfig"
 
   kubectl config set-context default \
-    --cluster=bare-metal-kubernetes \
+    --cluster="${CLUSTER_NAME}" \
     --user=system:node:${WORKER} \
     --kubeconfig="${OUTPUT_DIR}/${WORKER}.kubeconfig"
 
@@ -69,7 +70,7 @@ done
 
 echo "Generating kube-proxy.kubeconfig"
 
-kubectl config set-cluster bare-metal-kubernetes \
+kubectl config set-cluster "${CLUSTER_NAME}" \
   --certificate-authority="${CERT_DIR}/ca.crt" \
   --embed-certs=true \
   --server="${SERVER}" \
@@ -82,7 +83,7 @@ kubectl config set-credentials system:kube-proxy \
   --kubeconfig="${OUTPUT_DIR}/kube-proxy.kubeconfig"
 
 kubectl config set-context default \
-  --cluster=bare-metal-kubernetes \
+  --cluster="${CLUSTER_NAME}" \
   --user=system:kube-proxy \
   --kubeconfig="${OUTPUT_DIR}/kube-proxy.kubeconfig"
 
@@ -95,7 +96,7 @@ kubectl config use-context default \
 
 echo "Generating kube-controller-manager.kubeconfig"
 
-kubectl config set-cluster bare-metal-kubernetes \
+kubectl config set-cluster "${CLUSTER_NAME}" \
   --certificate-authority="${CERT_DIR}/ca.crt" \
   --embed-certs=true \
   --server="${SERVER}" \
@@ -108,7 +109,7 @@ kubectl config set-credentials system:kube-controller-manager \
   --kubeconfig="${OUTPUT_DIR}/kube-controller-manager.kubeconfig"
 
 kubectl config set-context default \
-  --cluster=bare-metal-kubernetes \
+  --cluster="${CLUSTER_NAME}" \
   --user=system:kube-controller-manager \
   --kubeconfig="${OUTPUT_DIR}/kube-controller-manager.kubeconfig"
 
@@ -121,7 +122,7 @@ kubectl config use-context default \
 
 echo "Generating kube-scheduler.kubeconfig"
 
-kubectl config set-cluster bare-metal-kubernetes \
+kubectl config set-cluster "${CLUSTER_NAME}" \
   --certificate-authority="${CERT_DIR}/ca.crt" \
   --embed-certs=true \
   --server="${SERVER}" \
@@ -134,7 +135,7 @@ kubectl config set-credentials system:kube-scheduler \
   --kubeconfig="${OUTPUT_DIR}/kube-scheduler.kubeconfig"
 
 kubectl config set-context default \
-  --cluster=bare-metal-kubernetes \
+  --cluster="${CLUSTER_NAME}" \
   --user=system:kube-scheduler \
   --kubeconfig="${OUTPUT_DIR}/kube-scheduler.kubeconfig"
 
@@ -147,7 +148,7 @@ kubectl config use-context default \
 
 echo "Generating admin.kubeconfig"
 
-kubectl config set-cluster bare-metal-kubernetes \
+kubectl config set-cluster "${CLUSTER_NAME}" \
   --certificate-authority="${CERT_DIR}/ca.crt" \
   --embed-certs=true \
   --server=https://127.0.0.1:6443 \
@@ -160,7 +161,7 @@ kubectl config set-credentials admin \
   --kubeconfig="${OUTPUT_DIR}/admin.kubeconfig"
 
 kubectl config set-context default \
-  --cluster=bare-metal-kubernetes \
+  --cluster="${CLUSTER_NAME}" \
   --user=admin \
   --kubeconfig="${OUTPUT_DIR}/admin.kubeconfig"
 

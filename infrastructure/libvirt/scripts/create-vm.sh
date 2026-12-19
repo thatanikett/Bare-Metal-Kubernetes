@@ -87,7 +87,7 @@ VM="$1"
 # Validate VM exists
 ########################################
 
-if ! yq ".vms.\"${VM}\"" "$INVENTORY" >/dev/null; then
+if [[ "$(yq -r ".vms.\"${VM}\".hostname" "$INVENTORY")" == "null" ]]; then
   error "VM '$VM' does not exist in inventory."
 fi
 

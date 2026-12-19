@@ -183,7 +183,7 @@ subjectKeyIdentifier = hash
 
 [kube-api-server_alt_names]
 IP.0  = 127.0.0.1
-IP.1  = 10.32.0.1
+IP.1  = ${SERVICE_CLUSTER_IP}
 IP.2 = ${CONTROL_PLANE_IP}
 
 
@@ -191,7 +191,7 @@ DNS.0 = kubernetes
 DNS.1 = kubernetes.default
 DNS.2 = kubernetes.default.svc
 DNS.3 = kubernetes.default.svc.cluster
-DNS.4 = kubernetes.svc.cluster.local
+DNS.4 = kubernetes.default.svc.cluster.local
 DNS.5 = ${CONTROL_PLANE_HOSTNAME}
 DNS.6 = ${CONTROL_PLANE_FQDN}
 DNS.7 = ${API_ENDPOINT}

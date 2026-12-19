@@ -44,11 +44,11 @@ command -v yq >/dev/null || {
 # Read cluster configuration
 ############################################################
 
-DOMAIN=$(yq '.cluster.domain' "$INVENTORY")
+DOMAIN=$(yq -r '.cluster.domain' "$INVENTORY")
 
-API_ENDPOINT=$(yq '.apiServer.endpoint' "$INVENTORY")
+API_ENDPOINT=$(yq -r '.apiServer.endpoint' "$INVENTORY")
 
-CONTROL_IP=$(yq '.nodes[] | select(.role=="control-plane") | .ip' "$INVENTORY")
+CONTROL_IP=$(yq -r '.nodes[] | select(.role=="control-plane") | .ip' "$INVENTORY")
 
 ############################################################
 # Configure hostname on every machine
@@ -104,13 +104,11 @@ HOSTS_BLOCK="$(
     CONTROL_FQDN="${CONTROL_HOSTNAME}.${DOMAIN}"
     echo "${CONTROL_IP} ${API_ENDPOINT} ${CONTROL_FQDN} ${CONTROL_HOSTNAME}"
 
-    yq -r '
-.nodes[]
-|
-.ip + " " +
-.hostname + "." + "kubernetes.local" + " " +
-.hostname
-' "$INVENTORY"
+    while IFS='|' read -r HOST IP; do
+      echo "${IP} ${HOST}.${DOMAIN} ${HOST}"
+    done < <(
+      yq -r '.nodes[] | .hostname + "|" + .ip' "$INVENTORY"
+    )
 
     echo "$END_MARKER"
 

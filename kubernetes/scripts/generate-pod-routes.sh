@@ -17,7 +17,7 @@ for HOST in $(yq -r '.nodes[].hostname' "$INVENTORY"); do
         cat <<EOF
 [Unit]
 Description=Configure Kubernetes Pod Routes
-Documentation=https://github.com/<YOUR_USERNAME>/Bare-Metal-Kubernetes
+Documentation=https://github.com/thatanikett/Bare-Metal-Kubernetes
 After=network-online.target
 Wants=network-online.target
 
