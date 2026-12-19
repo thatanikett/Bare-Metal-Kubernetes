@@ -340,3 +340,4 @@ NODE_PORT=$(kubectl get svc nginx -o jsonpath='{.spec.ports[0].nodePort}')
 NODE_NAME=$(kubectl get pod -l app=nginx -o jsonpath='{.items[0].spec.nodeName}')
 curl -I "http://${NODE_NAME}:${NODE_PORT}"
 ```
+
